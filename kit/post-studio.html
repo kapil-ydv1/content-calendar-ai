@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Post Studio quick start · be10x</title>
+<style>:root{--bg:#0b0819;--card:#17122f;--line:rgba(255,255,255,.12);--ink:#fff;--mute:#b9b3d9;--mint:#2ee6a8;--sky:#3db8ff;--violet:#8b6cff;--coral:#ff5c7a;--amber:#ffc83d}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(120% 60% at 0% 0%,rgba(139,108,255,.22),transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:22px 16px 60px}
+.wrap{max-width:820px;margin:0 auto;min-width:0}
+.top{display:flex;justify-content:space-between;gap:10px;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.top b{color:var(--mint)}
+h1{font-size:32px;line-height:1.1;font-weight:800;margin:14px 0 8px}
+.sub{color:var(--mute)}.sub b{color:var(--ink)}
+a{color:var(--sky)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 6px}
+.dl a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;color:#0b0819;background:linear-gradient(100deg,var(--mint),var(--sky));padding:11px 16px;border-radius:12px}
+.dl a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:16px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.toc a{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:99px}
+h2{font-size:22px;font-weight:800;margin:38px 0 4px;display:flex;align-items:center;gap:10px;scroll-margin-top:12px}
+h2 .k{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),#ff5ca8);font-size:17px;flex:none}
+h2 small{font-size:13px;font-weight:600;color:var(--mute);margin-left:auto;white-space:nowrap}
+h3.sm{font-size:15px;margin:22px 0 0;color:var(--mute);font-weight:700}
+ol.st{list-style:none;padding:0;counter-reset:s}
+ol.st li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 52px;margin-top:10px;position:relative}
+ol.st li:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:8px;background:rgba(46,230,168,.16);color:var(--mint);font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.st h4{font-size:16px;margin-bottom:2px}
+ol.st p{color:#ddd8f5;font-size:15px}
+.warn{margin-top:10px;border:1px dashed rgba(255,92,122,.5);background:rgba(255,92,122,.08);border-radius:14px;padding:11px 15px;font-size:14px;color:#ffd6de}
+.ok{margin-top:12px;border:1px dashed rgba(46,230,168,.45);background:rgba(46,230,168,.07);border-radius:14px;padding:11px 15px;font-size:14px;color:#d5fff0}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px}
+.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:16px;padding:14px 16px;margin-top:12px;scroll-margin-top:12px}
+.p.ready{border-left-color:var(--mint)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ph h3{font-size:16px;font-weight:800}.ph small{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
+.tg{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;padding:2px 7px;border-radius:6px;margin-right:6px;vertical-align:1px;background:rgba(139,108,255,.2);color:#c9b8ff}.ready .tg{background:rgba(46,230,168,.16);color:var(--mint)}
+button{flex:none;font:700 14px inherit;font-family:inherit;color:#0b0819;background:linear-gradient(100deg,var(--mint),var(--sky));border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+button.done{background:var(--ink)}
+details summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:4px}
+pre{white-space:pre-wrap;word-wrap:break-word;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e7e3ff;max-height:440px;overflow:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+td,p,li,h4{overflow-wrap:anywhere}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+td b{color:var(--ink)}td small{color:var(--mute)}
+.foot{margin-top:34px;font-size:13px;color:var(--mute);text-align:center}</style></head><body><div class="wrap">
+<div class="top"><span><b>be10x</b> · Your 30-Day Content Engine with AI</span><span>Kit</span></div>
+<h1>Post Studio: quick start</h1>
+<p class="sub">A system that makes finished LinkedIn posts, run from <b>Claude Code</b> on your own computer. Each post comes as a <b>package</b>:
+the post text, the first comment, the DM reply, alt text, and a 10-second animated video (MP4, 1080×1350) plus two GIFs, and the giveaway file people comment for.
+<b>Nothing is ever posted for you.</b> It only makes files; you post them yourself, by hand or through Buffer.</p>
+<div class="dl"><a href="Post-Studio.zip" download>⬇ Post-Studio.zip</a><a class="alt" href="./">Back to every prompt</a></div>
+<h2><span class="k">✓</span>What you need</h2>
+<ol class="st">
+<li><h4>A computer</h4><p>Mac is easiest; Windows works.</p></li>
+<li><h4>Python 3</h4><p>From python.org/downloads. Macs often have it already.</p></li>
+<li><h4>Claude Code, on a paid Claude plan</h4><p>From claude.com/claude-code, signed in with your Claude account. A full post uses a fair amount of your plan's usage. This is the only part of the session that isn't free.</p></li>
+<li><h4>ffmpeg, for the videos</h4><p>gifski is optional, for better GIFs. The Studio checks your computer and shows the exact install command.</p></li>
+</ol>
+<h2><span class="k">▶</span>Start</h2>
+<ol class="st">
+<li><h4>Unzip it somewhere you'll keep it</h4><p>For example, Documents.</p></li>
+<li><h4>Open the Studio</h4><p><b>Mac:</b> double-click <code>Open Studio.command</code>. The first time, macOS may say it can't check the developer: right-click the file → Open → Open.<br><b>Windows:</b> double-click <code>Open Studio.bat</code>.<br><b>Or</b> in a terminal inside the folder: <code>python3 studio.py</code></p></li>
+<li><h4>Your browser opens http://localhost:8765</h4><p>Keep the small black window open while you work. Everything stays on your computer.</p></li>
+</ol>
+<h2><span class="k">5</span>The steps on the page</h2>
+<ol class="st">
+<li><h4>Set up</h4><p>Press <b>Check this computer</b>, then <b>Install the Python parts</b>. Fix anything red with the command shown.</p></li>
+<li><h4>Inspiration</h4><p>Drop in 10–40 posts you admire (screenshots, GIFs, videos) → <b>Ask Claude to study them</b>.</p></li>
+<li><h4>About you</h4><p>Fill in the form and upload your photo. Your brand persona from step 0 of the session fits straight in here.</p></li>
+<li><h4>Look and templates</h4><p>Claude designs five animated templates in your style. Switch on the ones you like.</p></li>
+<li><h4>Plan</h4><p>Claude plans your next posts. Paste ideas from your 30-day calendar, edit anything, and mark the good ones <b>Approved</b>.</p></li>
+<li><h4>Make a post</h4><p>Pick a post → <b>Make this post</b>. When it's done: watch the video, download the files, copy the text.</p></li>
+</ol>
+<div class="ok">Prefer to talk to Claude? Open Claude Code in the folder and type <code>/studio</code>. It tells you which step you're on and does the next one. Every button on the page also has <b>Or copy the prompt for Claude Code</b>.</div>
+<h2><span class="k">!</span>Good to know</h2>
+<ol class="st">
+<li><h4>Honesty rules are built in</h4><p>No invented results, quotes or numbers. Product facts are checked on the maker's own site. Every post says a person decides. Read each post before you publish it: you're the author.</p></li>
+<li><h4>Post the MP4</h4><p>Upload the video to LinkedIn; keep the GIFs as backups.</p></li>
+<li><h4>It takes a while</h4><p>A full post is often 20–40 minutes of Claude working. Start it, then do something else.</p></li>
+<li><h4>Your files</h4><p><code>inspiration/</code>, <code>me/</code>, <code>style/</code>, <code>plan/</code>, <code>posts/</code> (finished posts) and <code>work/</code> (Claude's workings) all stay in the folder. <code>examples/</code> shows finished posts made this way.</p></li>
+</ol>
+<p class="foot">be10x · Your 30-Day Content Engine with AI · Kapil Yadav</p>
+</div>
+<script>
+function cp(b){const t=b.closest('.p').querySelector('pre').textContent;const lab=b.textContent;const ok=()=>{b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{b.textContent=lab;b.classList.remove('done')},1500)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+ function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.left='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}}
+</script></body></html>
